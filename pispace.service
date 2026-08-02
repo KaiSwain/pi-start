@@ -1,0 +1,29 @@
+# ============================================================
+# pispace.service — systemd unit for PiSpace
+# ============================================================
+# Install to:
+#   /etc/systemd/system/pispace.service
+#
+# Then run:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pispace.service
+#
+# View logs:
+#   journalctl -u pispace.service -f
+# ============================================================
+[Unit]
+Description=PiSpace voice assistant
+After=network-online.target sound.target ledfx.service
+Wants=network-online.target ledfx.service
+
+[Service]
+Type=simple
+User=kaipi
+WorkingDirectory=/home/kaipi/pispace/start
+ExecStart=/home/kaipi/pispace/start/run_pispace.sh
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs & runtime data
+logs/
+*.log
+data/
+
+# Large regenerable audio
+assets/sounds/mic_monitor.wav

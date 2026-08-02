@@ -1,0 +1,29 @@
+# ============================================================
+# PiSpace — Python Dependencies
+# ============================================================
+# Install everything with:
+#   pip install -r requirements.txt
+#
+# On Raspberry Pi you may also need system packages:
+#   sudo apt install mpg123 portaudio19-dev python3-pyaudio flac
+# ============================================================
+
+# --- Load .env files into environment variables ---
+python-dotenv>=1.0.0
+
+# --- HTTP requests (WLED lights, OpenAI TTS API) ---
+requests>=2.31.0
+
+# --- OpenAI Realtime API (WebSocket connection) ---
+websockets>=12.0
+
+# --- PyAudio (raw mic input & speaker output for Realtime API) ---
+# Records your voice as PCM audio and plays back GPT's audio response.
+# On Pi: sudo apt install portaudio19-dev python3-pyaudio
+PyAudio>=0.2.14
+
+# --- Local Wake Word Detection (offline / on-device) ---
+# openWakeWord runs wake-word detection locally on the Pi, which is
+# much more reliable for short phrases than transcript-based matching.
+# It installs its runtime dependencies automatically.
+openwakeword>=0.4.0

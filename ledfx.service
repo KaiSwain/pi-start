@@ -1,0 +1,27 @@
+# ============================================================
+# ledfx.service — systemd unit for LedFx
+# ============================================================
+# Install to:
+#   sudo cp /home/kaipi/pispace/start/ledfx.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ledfx.service
+#
+# View logs:
+#   journalctl -u ledfx.service -f
+# ============================================================
+[Unit]
+Description=LedFx audio-reactive LED controller
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kaipi
+WorkingDirectory=/home/kaipi/LedFx
+ExecStart=/home/kaipi/LedFx/venv/bin/python3 /home/kaipi/LedFx/venv/bin/ledfx --host 127.0.0.1 -p 8888 --no-tray --offline
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
